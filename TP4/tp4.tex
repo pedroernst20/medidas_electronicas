@@ -1,0 +1,482 @@
+\documentclass{plantilla}
+
+% --- Metadatos del Informe ---
+\titulo{Trabajo Pr\'actico N$^{\circ}$4: Medici\'on de se\~nales de baja frecuencia.\\[0.2cm] Medici\'on de Factor de Potencia.\\[0.2cm] Uso de Volt\'imetros TRUE RMS}
+\autores{Ernst Pedro (400624)[operador y documentador], Rao Valentino (402308)[operador y documentador]}
+\materia{Medidas Electr\'onicas I}
+\comision{4R2}
+
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage[caption=false]{subfig}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{circuitikz}
+
+\sisetup{
+  output-decimal-marker = {,},
+  group-separator = {.},
+  per-mode=symbol,
+}
+
+\providecommand{\IEEEPARSTART}[2]{\textbf{#1}#2}
+
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+En este trabajo pr\'actico se determin\'o el factor de potencia de una carga inductiva (tubo fluorescente con balasto) mediante figuras de Lissajous (modo X-Y) con un osciloscopio Rigol DS1052E, dise\~nando y verificando su compensaci\'on capacitiva en paralelo. Asimismo, se analiz\'o el error introducido por volt\'imetros de respuesta al valor medio al medir ondas no sinusoidales (cuadrada y triangular) y se evalu\'o el comportamiento de la tensi\'on eficaz de salida de un circuito de control de fase por Triac utilizando instrumental de verdadero valor eficaz (TRUE RMS).
+\end{abstract}
+
+\begin{IEEEkeywords}
+Factor de potencia, Lissajous, TRUE RMS, Triac, compensaci\'on reactiva, volt\'imetro.
+\end{IEEEkeywords}
+
+%=============================================================================
+\section{Introducci\'on}
+%=============================================================================
+\IEEEPARSTART{E}{ste} informe documenta los ensayos del Trabajo Pr\'actico N$^{\circ}$4. Se abordan mediciones de factor de potencia en corriente alterna mediante figuras de Lissajous en el osciloscopio, la determinaci\'on te\'orico-pr\'actica del capacitor de compensaci\'on, y la comparaci\'on de volt\'imetros anal\'ogicos y digitales de respuesta al valor medio frente a equipos de respuesta al valor eficaz verdadero (TRUE RMS) utilizando se\~nales deformadas por un Triac.
+
+El desfasaje $\varphi$ se calcula a partir de la elipse en modo X-Y mediante:
+
+\begin{equation}
+\sin\varphi = \frac{A}{B}
+\label{eq:sen_phi}
+\end{equation}
+
+\begin{equation}
+\cos\varphi = \sqrt{1 - \left(\frac{A}{B}\right)^2}
+\label{eq:cos_phi}
+\end{equation}
+
+\noindent donde $A$ es la apertura vertical en el origen y $B$ es la amplitud vertical m\'axima.
+
+%=============================================================================
+\section{Instrumental Utilizado}
+%=============================================================================
+
+En la Tabla~\ref{tab:instrumental} se detallan los instrumentos empleados.
+
+\begin{table}[H]
+\centering
+\caption{Instrumental utilizado en los experimentos.}
+\label{tab:instrumental}
+\begin{tabular}{l l}
+\toprule
+\textbf{Instrumento} & \textbf{Marca / Modelo} \\
+\midrule
+Osciloscopio digital & Rigol DS1052E \\
+Volt\'imetro TRUE RMS & UNI-T UT89X \\
+Volt\'imetro Vmedio & UNI-T UT33A \\
+Generador de funciones & Gw Instek \\
+Wat\'imetro digital & MC10 \\
+Transformador de aislaci\'on & UTN (laboratorio) \\
+Resistor serie $R_1$ & $10\ohm$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=============================================================================
+\section{Desarrollo Experimental}
+%=============================================================================
+
+%-----------------------------------------------------------------------------
+\subsection{Experimento 1: Medici\'on del Factor de Potencia}
+%-----------------------------------------------------------------------------
+
+Se mont\'o el circuito de la Fig.~\ref{fig:montaje_exp1} conectando un tubo fluorescente con balasto a la red. Se coloc\'o un resistor serie $R_1 = 10\ohm$ para medir la corriente de forma indirecta. El Canal 1 (20\,V/div) midi\'o la tensi\'on y el Canal 2 (5\,V/div) midi\'o la ca\'ida en $R_1$ (ver Fig.~\ref{fig:senales_exp1}).
+
+\begin{figure}[H]
+    \centering
+    \subfloat[Esquema de conexi\'on.]{\includegraphics[width=0.48\linewidth]{images/esquema_conexion.png}}\hfil
+    \subfloat[Esquema el\'ectrico.]{\includegraphics[width=0.48\linewidth]{images/esquema_circuito_1.png}}
+    \caption{Montaje de la experiencia para medici\'on del factor de potencia.}
+    \label{fig:montaje_exp1}
+\end{figure}
+
+Las lecturas obtenidas se resumen en la Tabla~\ref{tab:exp1}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{images/1a.png}
+    \caption{Se\~nales de tensi\'on (C1) y corriente (C2) obtenidas.}
+    \label{fig:senales_exp1}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Valores eficaces medidos -- Experimento 1.}
+\label{tab:exp1}
+\begin{tabular}{l c c c c}
+\toprule
+ & \textbf{Sens.} & $\mathbf{V_{pp}}$ & \textbf{V eficaz} & \textbf{V eficaz} \\
+ & \textbf{(V/div)} & & \textbf{(Oscilosc.)} & \textbf{(Mult\'im. RMS)} \\
+\midrule
+Canal 1 & 20\,V & 64,80\,V & 23,65\,V & 23,45\,V \\
+Canal 2 & 5\,V & 11\,V & 3,56\,V & 3,56\,V \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent La corriente eficaz se calcula como:
+\begin{equation}
+I = \frac{V_{R_1}}{R_1} = \frac{3{,}56\V}{10\ohm} = 0{,}356\A
+\end{equation}
+
+En modo X-Y se obtuvo la elipse de la Fig.~\ref{fig:lissajous_exp1}, de la cual se midi\'o $A \approx 5{,}2$ div y $B \approx 5{,}5$ div.
+
+\begin{figure}[H]
+    \centering
+    \subfloat[Esquema te\'orico X-Y.]{\includegraphics[width=0.46\linewidth]{images/1ee.png}}\hfil
+    \subfloat[Elipse en osciloscopio.]{\includegraphics[width=0.46\linewidth]{images/1e.png}}
+    \caption{Medici\'on de desfasaje mediante figura de Lissajous.}
+    \label{fig:lissajous_exp1}
+\end{figure}
+
+\noindent Aplicando (\ref{eq:sen_phi}) y (\ref{eq:cos_phi}):
+\begin{equation}
+\sin\varphi = \frac{13}{14} \approx 0{,}929 \implies \cos\varphi \approx 0{,}371 \implies \tan\varphi \approx 2{,}502
+\end{equation}
+
+Tomando la tensi\'on de red corregida $V = 234{,}5\V$ y la corriente $I = 0{,}356\A$, se calculan las potencias de la Tabla~\ref{tab:potencias}.
+
+\begin{table}[H]
+\centering
+\caption{Potencias calculadas -- carga sin compensar.}
+\label{tab:potencias}
+\begin{tabular}{l c c}
+\toprule
+\textbf{Magnitud} & \textbf{Expresi\'on} & \textbf{Valor} \\
+\midrule
+Potencia Activa $P$ & $V \cdot I \cdot \cos\varphi$ & 30,98\,W \\
+Potencia Reactiva $Q$ & $V \cdot I \cdot \sin\varphi$ & 77,56\,VAr \\
+Potencia Aparente $S$ & $V \cdot I$ & 83,48\,VA \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En la Fig.~\ref{fig:triangulo_potencias} se grafica el tri\'angulo de potencias empleando c\'odigo TikZ.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.55, >=stealth]
+        \draw[->, ultra thick, blue] (0,0) -- (3.10,0) node[midway, below] {$P = 30{,}98\W$};
+        \draw[->, ultra thick, red] (3.10,0) -- (3.10,7.76) node[midway, right] {$Q = 77{,}56\text{ VAr}$};
+        \draw[->, ultra thick, purple] (0,0) -- (3.10,7.76) node[midway, above left] {$S = 83{,}48\text{ VA}$};
+        \draw[draw=black, thick] (0.8,0) arc (0:68.2:0.8);
+        \node at (1.2,0.5) {$\varphi$};
+    \end{tikzpicture}
+    \caption{Tri\'angulo de potencias obtenido por TikZ.}
+    \label{fig:triangulo_potencias}
+\end{figure}
+
+%-----------------------------------------------------------------------------
+\subsection{Experimento 2: Correcci\'on del Factor de Potencia}
+%-----------------------------------------------------------------------------
+
+La capacidad para compensar el factor de potencia es:
+
+\begin{equation}
+C = \frac{P \cdot \tan\varphi}{V^2 \cdot \omega} = \frac{30{,}98 \times 2{,}502}{226^2 \times 314{,}16} = 4{,}83\uF
+\label{eq:capacitor}
+\end{equation}
+
+Utilizando el \'abaco (Fig.~\ref{fig:abaco_cap}-a), se estim\'o una capacidad de $4{,}88\uF$. Se emple\'o un capacitor comercial de $C = 3{,}87\uF$ (Fig.~\ref{fig:abaco_cap}-b).
+
+\begin{figure}[H]
+    \centering
+    \subfloat[Esquema de \'abaco.]{\includegraphics[width=0.48\linewidth]{images/2abaco.png}}\hfil
+    \subfloat[Capacitor de $3{,}87\uF$.]{\includegraphics[width=0.40\linewidth]{images/2aa.png}}
+    \caption{\'Abaco y capacitor comercial utilizado.}
+    \label{fig:abaco_cap}
+\end{figure}
+
+Tras conectar el capacitor, se redujo el desfasaje de las se\~nales (Fig.~\ref{fig:senales_compensado}) y se midieron las magnitudes de la Tabla~\ref{tab:compensado}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/2a.png}
+    \caption{Se\~nales de tensi\'on y corriente compensadas. Se observa distorsi\'on en la corriente.}
+    \label{fig:senales_compensado}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Valores medidos tras la compensaci\'on.}
+\label{tab:compensado}
+\begin{tabular}{l c}
+\toprule
+\textbf{Par\'ametro} & \textbf{Valor medido} \\
+\midrule
+Tensi\'on $V$ & 226\,V \\
+Corriente $I$ & 138\,mA \\
+Potencia Aparente $S = V \cdot I$ & 31,18\,VA \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La corriente eficaz baj\'o a 138\,mA y la potencia aparente a 31,18\,VA, demostrando la mejora en la eficiencia el\'ectrica del sistema.
+
+%-----------------------------------------------------------------------------
+\subsection{Experimento 3: Comparaci\'on de Volt\'imetros -- Ondas cuadrada y triangular}
+%-----------------------------------------------------------------------------
+
+Se utiliz\'o el generador de funciones con el esquema de la Fig.~\ref{fig:setup_exp3} para excitar con se\~nales de 50\,Hz y 5\,$\mathrm{V_{pp}}$ a ambos mult\'imetros en rango de 4\,V C.A.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/setupej3.png}
+    \caption{Esquema de conexi\'on para la comparaci\'on de volt\'imetros.}
+    \label{fig:setup_exp3}
+\end{figure}
+
+Las lecturas del osciloscopio y de los mult\'imetros se muestran en las Figs.~\ref{fig:triangular_med} y~\ref{fig:cuadrada_med}.
+
+\begin{figure}[H]
+    \centering
+    \subfloat[Tensi\'on en osciloscopio.]{\includegraphics[width=0.48\linewidth]{images/trangularosc.jpeg}}\hfil
+    \subfloat[Lectura en mult\'imetros.]{\includegraphics[width=0.48\linewidth]{images/triangularvalor.jpeg}}
+    \caption{Medici\'on de la onda triangular.}
+    \label{fig:triangular_med}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \subfloat[Tensi\'on en osciloscopio.]{\includegraphics[width=0.48\linewidth]{images/cuadradaosc.jpeg}}\hfil
+    \subfloat[Lectura en mult\'imetros.]{\includegraphics[width=0.48\linewidth]{images/cuadradavalor.jpeg}}
+    \caption{Medici\'on de la onda cuadrada.}
+    \label{fig:cuadrada_med}
+\end{figure}
+
+Los resultados y el error relativo porcentual se detallan en la Tabla~\ref{tab:error_ondas}.
+
+\begin{table}[H]
+\centering
+\caption{Comparaci\'on de lecturas -- Tabla 2.}
+\label{tab:error_ondas}
+\begin{tabular}{l c c c}
+\toprule
+\textbf{Forma de onda} & \textbf{RMS} & \textbf{Vmedio} & $\mathbf{e\%}$ \\
+\textbf{(50 Hz, 5 $\mathrm{V_{pp}}$)} & \textbf{(lectura)} & \textbf{(lectura)} & \\
+\midrule
+Onda cuadrada & 2,308\,V & 2,310\,V & $0{,}09\%$ \\
+Onda triangular & 1,408\,V & 1,478\,V & $4{,}97\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Debido a que el volt\'imetro de valor medio est\'a calibrado asumiendo un factor de forma senoidal ($1{,}11$), la lectura de la onda triangular (cuyo factor de forma real es $1{,}155$) experimenta un desv\'io relativo del $4{,}97\%$.
+
+%-----------------------------------------------------------------------------
+\subsection{Experimento 4: Medici\'on con circuito Triac (Dimmer)}
+%-----------------------------------------------------------------------------
+
+Se regul\'o la tensi\'on eficaz sobre una l\'ampara incandescente utilizando un Triac TIC\,226 y un Diac de 30\,V (ver esquema en Fig.~\ref{fig:esquema_triac}). La tensi\'on de entrada fue $V_i = 241\V$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/esquematriac.png}
+    \caption{Esquema el\'ectrico de medici\'on con Triac.}
+    \label{fig:esquema_triac}
+\end{figure}
+
+La Fig.~\ref{fig:triac_osc} muestra el oscilograma del recorte y las lecturas de los mult\'imetros.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\linewidth]{images/4.png}
+    \caption{Se\~nal del Triac en osciloscopio y mult\'imetros.}
+    \label{fig:triac_osc}
+\end{figure}
+
+Las lecturas tomadas se detallan en la Tabla~\ref{tab:triac}.
+
+\begin{table}[H]
+\centering
+\caption{Tensi\'on de salida vs. \'angulo de conducci\'on ($V_i = 241\V$).}
+\label{tab:triac}
+\begin{tabular}{c c c c c}
+\toprule
+\textbf{Fase} & $\mathbf{V_{o(1)}}$ & $\mathbf{V_{o(2)}}$ & $\mathbf{V_o/V_i}$ & $\mathbf{V_o/V_i}$ \\
+$\boldsymbol{\alpha}$ & \textbf{TRUE RMS} & \textbf{Vmedio} & \textbf{(1)} & \textbf{(2)} \\
+\midrule
+$0^{\circ}$ & 0,0\,V & 0,029\,V & 0,000 & 0,000 \\
+$30^{\circ}$ & 47,0\,V & 47,9\,V & 0,195 & 0,199 \\
+$60^{\circ}$ & 107,3\,V & 107,9\,V & 0,445 & 0,448 \\
+$90^{\circ}$ & 149,3\,V & 150,2\,V & 0,619 & 0,623 \\
+$120^{\circ}$ & 205,2\,V & 204,3\,V & 0,851 & 0,848 \\
+$147^{\circ}$ & 212,6\,V & 214,0\,V & 0,882 & 0,888 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En la Fig.~\ref{fig:vovi} se presenta el gr\'afico de la tensi\'on normalizada $V_o/V_i$ en funci\'on de $\alpha$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=8.0cm,
+    height=5.5cm,
+    xlabel={\'Angulo de fase $\alpha$ [$^{\circ}$]},
+    ylabel={$V_o/V_i$},
+    xmin=0, xmax=180,
+    ymin=0, ymax=1,
+    xtick={0,30,60,90,120,150,180},
+    ytick={0,0.2,0.4,0.6,0.8,1.0},
+    grid=both,
+    grid style={line width=.1pt, draw=gray!20},
+    major grid style={line width=.2pt,draw=gray!50},
+    legend style={at={(0.02,0.98)}, anchor=north west, font=\footnotesize},
+]
+\addplot[blue, mark=square*, thick] coordinates {
+    (0, 0)
+    (30, 0.195)
+    (60, 0.445)
+    (90, 0.619)
+    (120, 0.851)
+    (147, 0.882)
+};
+\addplot[red, mark=triangle*, thick, dashed] coordinates {
+    (0, 0)
+    (30, 0.199)
+    (60, 0.448)
+    (90, 0.623)
+    (120, 0.848)
+    (147, 0.888)
+};
+\legend{TRUE RMS, Vmedio}
+\end{axis}
+\end{tikzpicture}
+\caption{Tensi\'on normalizada $V_o/V_i$ en funci\'on del \'angulo de fase $\alpha$.}
+\label{fig:vovi}
+\end{figure}
+
+%-----------------------------------------------------------------------------
+\subsection{Experimento 5: Factor de potencia con Triac}
+%-----------------------------------------------------------------------------
+
+Utilizando el circuito del Triac y el esquema de la Fig.~\ref{fig:fp_triac_med}-a, se coloc\'o un medidor de potencia digital a la entrada. Con la tensi\'on ajustada a $110\V$, se registr\'o un factor de potencia de $0{,}50$ (Fig.~\ref{fig:fp_triac_med}-b).
+
+\begin{figure}[H]
+    \centering
+    \subfloat[Esquema de conexi\'on.]{\includegraphics[width=0.48\linewidth]{images/5 esq.png}}\hfil
+    \subfloat[Medici\'on de FP.]{\includegraphics[width=0.48\linewidth]{images/5.png}}
+    \caption{Medici\'on del factor de potencia en el circuito con Triac.}
+    \label{fig:fp_triac_med}
+\end{figure}
+
+Aunque la l\'ampara sea resistiva y el desfasaje sea nulo, la distorsi\'on arm\'onica inyectada por el Triac incrementa la corriente eficaz total, degradando el factor de potencia a $0{,}50$.
+
+%=============================================================================
+\section{An\'alisis y Discusi\'on}
+%=============================================================================
+
+\subsection{Deducci\'on de las ecuaciones de Lissajous}
+
+Al aplicar $x(t) = X_m \sin(\omega t)$ e $y(t) = Y_m \sin(\omega t + \varphi)$ al osciloscopio, en el cruce por cero de X ($\omega t = 0$) la elipse toma la altura $A = Y_m \sin\varphi$. Como la altura m\'axima es $B = Y_m$, se deduce la ecuaci\'on (\ref{eq:sen_phi}) y por relaci\'on pitag\'orica la ecuaci\'on (\ref{eq:cos_phi}).
+
+\subsection{Deducci\'on de la ecuaci\'on del capacitor de compensaci\'on}
+
+La potencia reactiva original es $Q_L = P \cdot \tan\varphi$. Conectando un capacitor, la reactancia aporta $Q_C = V^2 \omega C$. Para compensar en su totalidad se iguala $Q_C = Q_L$, obteni\'endose la ecuaci\'on (\ref{eq:capacitor}).
+
+\subsection{Factor de potencia con carga resistiva y Triac}
+
+En r\'egimen arm\'onico, el factor de potencia total se define como el producto del factor de desplazamiento por el factor de distorsi\'on:
+
+\begin{equation}
+\text{FP} = \cos\varphi_1 \times \frac{I_1}{I_{\text{RMS}}}
+\end{equation}
+
+\noindent Si bien en la l\'ampara $\cos\varphi_1 = 1$, el factor de distorsi\'on $\frac{I_1}{I_{\text{RMS}}} = 0{,}50$ reduce el FP general notablemente debido al contenido de arm\'onicos generado por la conmutaci\'on del Triac.
+
+%=============================================================================
+\section{Conclusiones}
+%=============================================================================
+
+\begin{itemize}[leftmargin=*]
+\item El m\'etodo de Lissajous arroj\'o un $\cos\varphi \approx 0{,}371$, representativo de la carga fuertemente inductiva del tubo fluorescente con balasto.
+\item La compensaci\'on reactiva logr\'o reducir la corriente de red en un $61\%$, manteniendo constante la potencia activa demandada por la carga.
+\item Se valid\'o experimentalmente el error sistem\'atico del volt\'imetro de valor medio ante ondas no sinusoidales ($4{,}97\%$ para onda triangular).
+\item La conmutaci\'on por Triac introduce una distorsi\'on arm\'onica severa en la corriente que reduce el factor de potencia a $0{,}50$ en cargas puramente resistivas.
+\end{itemize}
+
+%=============================================================================
+\section{Instrumental y Gu\'ias de Ensayo}
+%=============================================================================
+
+\subsection{M\'odulos y Circuitos Bajo Ensayo}
+\begin{figure}[H]
+    \centering
+    \subfloat[M\'odulo de tubo fluorescente.]{\includegraphics[width=0.48\linewidth]{images/1.png}}\hfil
+    \subfloat[M\'odulo de Triac y l\'ampara.]{\includegraphics[width=0.48\linewidth]{images/circuito_lampara.png}}
+    \caption{M\'odulos did\'acticos utilizados en los ensayos.}
+    \label{fig:modulos}
+\end{figure}
+
+\subsection{Equipos de Medici\'on}
+\begin{figure}[H]
+    \centering
+    \subfloat[Osciloscopio Rigol DS1052E.]{\includegraphics[width=0.48\linewidth]{images/osciloscopio.png}}\hfil
+    \subfloat[Generador Gw Instek.]{\includegraphics[width=0.48\linewidth]{images/generador.png}}
+    \caption{Instrumental de visualizaci\'on y generaci\'on.}
+    \label{fig:osc_y_gen}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \subfloat[Mult\'imetro True RMS UT89X.]{\includegraphics[width=0.31\linewidth]{images/multimetro_digital.jpeg}}\hfil
+    \subfloat[Mult\'imetro UT33A.]{\includegraphics[width=0.31\linewidth]{images/mult_ut33a.png}}\hfil
+    \subfloat[Wat\'imetro MC10.]{\includegraphics[width=0.31\linewidth]{images/watimetro.png}}
+    \caption{Instrumentos de medici\'on y contraste.}
+    \label{fig:instrumentos}
+\end{figure}
+
+% Referencias bibliográficas
+\begin{thebibliography}{1}
+\bibitem{guia_tp4}
+Universidad Tecnol\'ogica Nacional -- Facultad Regional C\'ordoba, Departamento de Ingenier\'ia Electr\'onica, \emph{Trabajo Pr\'actico N$^{\circ}$4: Medici\'on de se\~nales de baja frecuencia}, 2026.
+
+\bibitem{rigol}
+Rigol Technologies, \emph{DS1000E Series Digital Oscilloscope User's Guide}, Rigol Technologies Inc.
+
+\bibitem{unit}
+UNI-T, \emph{UT61E Operating Manual}, Uni-Trend Technology Co., Ltd.
+
+\bibitem{ieee_std}
+IEEE Std 1459-2010, \emph{IEEE Standard Definitions for the Measurement of Electric Power Quantities Under Sinusoidal, Nonsinusoidal, Balanced, or Unbalanced Conditions}, IEEE, 2010.
+\end{thebibliography}
+
+\clearpage
+
+\begin{table*}[p]
+\centering
+\renewcommand{\arraystretch}{2.2}
+\fontsize{11}{13}\selectfont
+\caption{Grilla de Evaluaci\'on -- Trabajo Pr\'actico N$^{\circ}$4}
+\label{tab:grilla_evaluacion}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{|c|p{9.0cm}|c|c|c|c|c|}
+\hline
+\textbf{ID} & \textbf{Criterio de Evaluaci\'on} & \textbf{\%ECG} & \textbf{\%EO1} & \textbf{\%EO2} & \textbf{\%ED} & \textbf{\%max} \\ \hline
+CEval 3 & Realiza el informe t\'ecnico para dar a conocer los resultados de las mediciones & & & & & 10\% \\ \hline
+CEval 4 & Documenta con informaci\'on precisa el resultado de las mediciones & & & & & 10\% \\ \hline
+CEval 5 & Trabaja en forma grupal para completar todas las tareas establecidas en el procedimiento indicado para la realizaci\'on del trabajo pr\'actico & & & & & 10\% \\ \hline
+CEval 7 & Expone de forma grupal inconvenientes, experiencia generada y conclusiones acerca del trabajo realizado & & & & & 5\% \\ \hline
+CEval 8 & Identifica los elementos necesarios para realizar el trabajo requerido & & & & & 10\% \\ \hline
+CEval 10 & Adquiere los conocimientos necesarios para la correcta implementaci\'on del procedimiento de medici\'on & & & & & 10\% \\ \hline
+CEval 12 & Eval\'ua los resultados de las mediciones para determinar la validez de las mismas & & & & & 20\% \\ \hline
+CEval 16 & Realiza las mediciones para determinar desfasajes entre corrientes y tensiones & & & & & 15\% \\ \hline
+CEval 23 & Hace b\'usqueda y selecci\'on de informaci\'on relevante para validar las mediciones realizadas & & & & & 10\% \\ \hline
+& \textbf{TOTAL} & & & & & \textbf{100\%} \\ \hline
+\end{tabular}
+}
+\end{table*}
+
+\end{document}

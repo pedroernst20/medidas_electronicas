@@ -1,0 +1,547 @@
+\documentclass{plantilla}
+
+\usepackage[caption=false]{subfig}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{longtable}
+
+\titulo{Análisis y Mediciones de señales en el dominio del tiempo con Osciloscopio Analógico y de Almacenamiento Digital}
+\autores{Ernst Pedro(400624)[operador y documentador], Rao Valentino(402308)[operador y documentador]}
+\materia{Medidas Electrónicas 1}
+\comision{4R2}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este documento presenta la caracterización experimental de amplificadores de baja frecuencia, evaluando parámetros como impedancia de entrada y salida, y ganancias de tensión y potencia mediante mediciones indirectas y escalas logarítmicas (dB y dBm). Además, se analiza el impacto de la realimentación negativa de tensión en serie sobre el desempeño general del circuito. Finalmente, se determina la respuesta en frecuencia y el ancho de banda del sistema contrastando el barrido de señales senoidales con el análisis temporal ante una excitación escalón.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Amplificador, Ancho de banda, Decibel, Impedancia, Realimentación negativa, Respuesta en frecuencia.
+\end{IEEEkeywords}
+
+\section{Introducción}
+
+La caracterización de amplificadores mediante el modelo de red de dos puertos es fundamental para predecir su comportamiento en sistemas electrónicos complejos. Este trabajo práctico aborda la determinación empírica de parámetros clave, como impedancias terminales y ganancias, empleando métodos analógicos de medición indirecta que facilitan el cálculo de potencias mediante el uso de escalas en decibeles.
+
+Asimismo, se evalúa el efecto de incorporar una red de realimentación negativa de tensión en serie. Al comparar el desempeño del amplificador operando a lazo abierto frente a su configuración a lazo cerrado, se cuantifica empíricamente su capacidad para reducir la resistencia de salida y modificar la ganancia neta.
+
+Por último, se analiza la respuesta en frecuencia del circuito para establecer sus límites operativos. El ancho de banda se determina mediante dos enfoques complementarios: el barrido convencional de frecuencias para identificar los puntos de corte a -3 dB, y la evaluación del tiempo de crecimiento de la señal de salida frente a una excitación transitoria de onda cuadrada.
+
+\section{Experimento 1.}
+
+Para esta actividad se va a utilizar el conjunto de placas bajo ensayos numero seis del pañol del laboratorio central de electrónica, el cual vamos a alimentar con una tensión nominal de 12V e inyectar una señal senoidal de $1\text{kHz}$ y con la amplitud ajustada manualmente para lograr máxima excursión simétrica.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/1 a.png}
+    \caption{Esquemático del circuito a utilizar.}
+    \label{fig:esquematico_1a}
+\end{figure}
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/1 a2.png}
+    \caption{Conexiones de alimentación y medición}
+    \label{fig:conexiones_1a2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/1.png}
+    \caption{Frecuencia de entrada y $V_s$ en MES sin carga}
+    \label{fig:frec_entrada_vs_sin_carga}
+\end{figure}
+
+Ahora se procede a dejar la salida en vacío, desconectando el jumper número dos que conecta la resistencia de carga $R_{C1}$. Se mide la tensión de salida $V_S$, obteniendo un valor de $9\V_{\text{pp}}$.
+
+Posteriormente se conecta el jumper dos poniendo a $R_{C1}$ como carga, la cual al ser una resistencia variable se ajusta su valor hasta lograr que, para el mismo valor de $V_i$, lograr que la $V_s$ caiga hasta la mitad que el valor medido sin carga, en ese punto la $R_{C1}$ va a ser igual a la impedancia de salida del circuito. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/1 e.png}
+    \caption{Valor de tensión de salida $V_s$ con carga.}
+    \label{fig:tension_salida_con_carga}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{images/1 f.png}
+    \caption{Valor de $R_{C1}$.}
+    \label{fig:valor_rc1}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Medición de la impedancia de salida ($Z_{\text{sal}}$).}
+    \label{tab:exp1_impedancia_salida}
+    \begin{tabular}{|c|c|c|c|c|}
+    \hline
+       \textbf{Frecuencia} & \textbf{Valor nominal} $Z_{\text{sal}}$ & \textbf{$V_s$ sin carga} & \textbf{$R_{C1} = R_o$} & \textbf{Incertidumbre} \\ \hline
+        $1\kHz$ & $50\ohm$ & $9\V_{\text{pp}}$ & $44,5\ohm$ & $2,5\percent$ \\ \hline
+    \end{tabular}
+\end{table}
+
+\section{Experimento 2.}
+
+En esta sección se buscara medir la impedancia de entrada de nuestro circuito, para eso primero se coloca el jumper uno en el punto 1 y 2, dejando la resistencia $R_{e1}$ desconectada y se mide la tensión de salida sin carga conectada, lo cual ya se realizo en el punto anterior, posteriormente se coloca el jumper uno en el punto 2 y 3 conectando ahora si $R_{e1}$ y se varia su valor hasta que el nivel de tensión de salida caiga hasta la mitad, en ese punto el valor de $R_{e1}$ es igual a la impedancia de entrada.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\linewidth]{images/2 a.png}
+    \caption{Medición de tensión de salida.}
+    \label{fig:medicion_tension_salida_exp2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.52\linewidth]{images/2 c.png}
+    \caption{Valor de $R_{e1}$.}
+    \label{fig:valor_re1}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Medición de la impedancia de entrada ($Z_{\text{ent}}$).}
+    \label{tab:exp2_impedancia_entrada}
+    \begin{tabular}{|c|c|c|c|c|}
+    \hline
+       \textbf{Frecuencia} & \textbf{Valor nominal} $Z_{\text{ent}}$ & \textbf{$V_s$ sin carga} & \textbf{$R_{e1} = R_i$} & \textbf{Incertidumbre} \\ \hline
+        $1\kHz$ & $1\kohm$ & $2,6\V_{\text{pp}}$ & $986\ohm$ & $2,5\percent$ \\ \hline
+    \end{tabular}
+\end{table}
+
+\section{Experimento 3.}
+
+La potencia de salida de un amplificador se medirá para la condición de resistencia de carga
+igual a la impedancia interna del mismo y para máxima excursión simétrica de la tensión de
+salida, es decir sin recorte. Para esto se dispone el circuito de misma forma que la experiencia 1.
+
+Una de las formas más comunes de expresar el valor de la potencia de salida de un
+amplificador es en dBm, y la forma más fácil de determinarla es mediante el empleo de
+instrumentos que posean escalas trazadas en dB; por ejemplo, un multímetro analogico.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/3 a.png}
+    \caption{Medicion de $dBu$}
+    \label{fig:medicion_dBu_exp3}
+\end{figure}
+
+Como se trata de un voltímetro de CA, lo que el instrumento mide es dBu. Sin embargo, hay que tener en cuenta que prácticamente todos los instrumentos con escalas en dB que se emplean en el campo de las bajas frecuencias, están calibrados para medir sobre cargas de 600ohms. Por lo tanto, la lectura que se obtenga equivale a dBm si se cumple esta condición (es decir si Rx es 600ohms).
+
+$$ dBm = dBu + 10 \cdot \log (\dfrac{600\Omega}{R_x}) $$
+
+$$ dBm = 7 + 10 \cdot \log (\dfrac{600\Omega}{44,5\Omega}) $$
+
+$$ dBm = 7 + 11.29 = 18.29 $$
+
+Para obtener el valor de la potencia de salida en vatios, se aplica la siguiente ecuacion.
+
+$$ P_x = 1 mW \cdot 10^{\dfrac{dBm}{10}}$$
+
+$$ P_x = 67\text{mW} $$
+
+\section{Experimento 4. Medición de la ganancia de tensión y ganancia de potencia del
+amplificador.}
+
+Para este experimento, se conectara la resistencia de carga $R_{C1}$ tal como se dejo configurado en puntos anteriores y se realizara tal como en el punto anterior las mediciones de dBm y dBu de la entrada, para posteriormente calcular la ganancia tanto en dB como en veces.
+
+El dBu medido para la entrada es de $-1$, lo cual aplicando la corrección quedara,
+
+$$ dBm = dBu + 10 \cdot \log (\dfrac{600\Omega}{R_i}) $$
+
+$$ dBm = -1 + 10 \cdot \log (\dfrac{600\Omega}{986\Omega})$$
+
+$$ dBm = -3,15 $$
+
+A continuación, se presenta la tabla:
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \caption{Resultados de ganancia de tensión y de potencia.}
+    \label{tab:exp4_ganancias}
+    \resizebox{.49\textwidth}{!}{%
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        \textbf{Frecuencia} & \textbf{Salida} & \textbf{Entrada} & \textbf{Incertidumbre} & \textbf{Ganancia} & \textbf{Ganancia} \\
+        \textbf{generador} & \textbf{(dBu/dBm)} & \textbf{(dBu/dBm)} & \textbf{medición} & \textbf{(dB)} & \textbf{(veces)} \\
+        \hline
+        \multirow{2}{*}{$1\kHz$} & $7\dBu$ & $-1\dBu$ & $2,5\percent$ & $8\dB$ & $2,51$ \\
+        \cline{2-6}
+         & $18,29\dBm$ & $-3,15\dBm$ & $2,5\percent$ & $21,44\dB$ & $11,80$ \\
+        \hline
+    \end{tabular}
+    }
+\end{table}
+
+\section{Experimento 5. Determinación de la Resistencia de salida a lazo abierto y a lazo cerrado.}
+
+Para este punto se utilizara un circuito que es un amplificador realimentado tal como se estudio en Electronica Aplicada II, la placa esta disponible en el pañol del laboratorio central.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/5 esq.png}
+    \caption{Esquemático del circuito}
+    \label{fig:esquematico_circuito_exp5}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/5 esq2.png}
+    \caption{Esquemático de la placa}
+    \label{fig:esquematico_placa_exp5}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/5 med.png}
+    \caption{Esquema de mediciones}
+    \label{fig:esquema_mediciones_exp5}
+\end{figure}
+
+\subsection{Paso 1}
+
+Para este paso se debe dejar el circuito con el lazo de realimentación abierto y sin carga, osea en vació. Se dispondrá una señal de entrada de 1kHz y se ajustara la amplitud de forma de lograr una salida con máxima excursión simétrica.
+
+\begin{table}[H]
+    \centering
+    \caption{Ganancia a lazo abierto y sin carga.}
+    \label{tab:exp5_ganancia_lazo_abierto}
+    \begin{tabular}{|c|c|c|}
+    \hline
+        \textbf{$V_i$} & \textbf{$V_o$} & \textbf{$A = V_o/V_i$} \\ \hline
+        $2,5\mV$ & $5,6\V$ & $224$ \\ \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Paso 2}
+
+Sin modificar la señal de entrada se conectara una carga de $1$k$\Omega$ y se volvara a medir la tensión de salida, con la cual se podra calcular el valor de la resistencia de salida del amplificador.
+
+\begin{table}[H]
+    \centering
+    \caption{Resistencia de salida a lazo abierto ($R_o$).}
+    \label{tab:exp5_resistencia_salida_lazo_abierto}
+    \begin{tabular}{|c|c|c|}
+    \hline
+        \textbf{$V_o$ (vacío)} & \textbf{$V_s$ (con $R_L=1\kohm$)} & \textbf{$R_o$} \\ \hline
+        $5,6\V$ & $3,5\V$ & $600\ohm$ \\ \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Paso 3}
+
+Ahora se retira nuevamente la carga y se cierra el lazo de realimentación.
+
+\begin{table}[H]
+    \centering
+    \caption{Ganancia a lazo cerrado y sin carga ($G$).}
+    \label{tab:exp5_ganancia_lazo_cerrado}
+    \begin{tabular}{|c|c|c|}
+    \hline
+        \textbf{$V_i$} & \textbf{$V_o'$} & \textbf{$G = V_o'/V_i$} \\ \hline
+        $25\mV$ & $350\mV$ & $14$ \\ \hline
+    \end{tabular}
+\end{table}
+
+Con estos valores se calcula la resistencia de salida del amplificador con lazo cerrado.
+
+$$R_o' = \dfrac{R_o \cdot G}{A} = 37,5$$
+
+\subsection{Paso 4}
+
+Continuamente se mantiene el lazo cerrado, cambiando la carga de vacío a $100\ohm$. Se mide la nueva tensión de salida con carga ($V_s' = 275\mV$), lo que permite obtener el valor experimental de la resistencia de salida a lazo cerrado ($R_o'$).
+
+\begin{table}[H]
+    \centering
+    \caption{Resistencia de salida del amplificador a lazo cerrado ($R_o'$).}
+    \label{tab:exp5_resistencia_salida_lazo_cerrado}
+    \begin{tabular}{|c|c|c|}
+    \hline
+        \textbf{$V_o'$} & \textbf{$V_s'$ (con $R_L=100\ohm$)} & \textbf{$R_o'$} \\ \hline
+        $350\mV$ & $275\mV$ & $27,27\ohm$ \\ \hline
+    \end{tabular}
+\end{table}
+
+\section{Experimento 6. Medición de la potencia eficaz máxima de salida}
+
+El propósito de esta experiencia consistió en determinar la potencia eficaz máxima ($P_{\text{máx}}$) que el amplificador transistorizado es capaz de transferir a la carga antes de alcanzar el régimen de operación no linear por recorte. Este ensayo se efectuó tanto en la configuración de lazo abierto como en la de lazo cerrado, aplicando en cada caso el principio del teorema de la máxima transferencia de potencia. Para el correcto montaje del circuito bajo ensayo, se identificaron los componentes discretos sobre la placa de circuito impreso provista por el laboratorio (ver Figura \ref{fig:pcb_amplificador}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/6_abc.jpg}
+    \caption{Montaje experimental y conexionado del amplificador discreto transistorizado en el laboratorio.}
+    \label{fig:pcb_amplificador}
+\end{figure}
+
+La potencia eficaz máxima desarrollada sobre la carga se calculó en forma indirecta a partir del valor de tensión pico a pico ($V_{\text{pp}}$) medido en el osciloscopio, mediante la siguiente relación:
+\begin{equation}
+    P_{\text{máx}} = \frac{V_{\text{rms}}^2}{R_L} = \frac{V_{\text{pp}}^2}{8R_L}
+\end{equation}
+
+\subsection{Ensayo a Lazo Abierto}
+Para la condición de lazo abierto, se inyectó una señal senoidal de $1\Hz$. Se conectó una resistencia de carga adaptada de $R_L = R_o = 600\ohm$, valor que fue determinado previamente mediante el método de reducción a la mitad de la tensión en vacío.
+
+Se incrementó la amplitud del generador de funciones hasta el límite inmediato anterior al inicio del recorte visible de los semiciclos en la pantalla del osciloscopio analógico. Bajo estas condiciones de Máxima Excursión Simétrica (MES), el valor de potencia eficaz máxima calculado fue de $0,613\mW$.
+
+\subsection{Ensayo a Lazo Cerrado}
+Posteriormente, se activó el lazo de realimentación negativa de tensión en serie conectando el jumper correspondiente. Como la acción de la realimentación reduce la resistencia de salida del sistema ($R_o'$), se procedió a adaptar la carga al nuevo valor experimental de $R_o' = 27,27\ohm$. En la práctica, se seleccionó el valor comercial disponible en la placa auxiliar más cercano, fijando una carga de $R_L = 33\ohm$.
+
+Tras reajustar la excitación para alcanzar el umbral de la MES sin distorsión lineal, se determinó que la potencia eficaz máxima transferida en condiciones de lazo cerrado fue de $0,681\mW$. Los resultados experimentales obtenidos se sintetizan en la Tabla \ref{tab:potencia_maxima}.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{6pt}
+    \caption{Valores experimentales de potencia eficaz máxima de salida en régimen lineal.}
+    \label{tab:potencia_maxima}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Configuración} & \textbf{Resistencia de Carga ($R_L$)} & \textbf{Potencia Máxima} \\
+        \midrule
+        Lazo Abierto & $600\ohm$ & $0,613\mW$ \\
+        Lazo Cerrado & $33\ohm$  & $0,681\mW$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Experimento 7. Ensayo de la respuesta en frecuencia (ancho de banda)}
+
+El análisis de la respuesta en frecuencia se efectuó mediante un barrido convencional, manteniendo constante el nivel de la señal de entrada y utilizando como frecuencia central $1\Hz$. El ancho de banda ($BW$) se determinó localizando las frecuencias de corte inferior ($f_L$) y superior ($f_H$) donde la ganancia cae $-3\dB$ y $-2\dB$ respecto de la banda media.
+
+\subsection{Análisis a Lazo Abierto}
+Se estableció una tensión de salida de referencia en banda media de $V_{o(1\kHz)} = 5\V$ pico a pico (ver Figura \ref{fig:7_la_ref}). A partir de allí, se buscaron las frecuencias donde la señal caía a las cotas calculadas de $3,97\V$ ($-2\dB$) y $3,535\V$ ($-3\dB$). Los registros del osciloscopio para estos puntos críticos se exponen en las Figuras \ref{fig:7_la_inf} y \ref{fig:7_la_sup}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\linewidth]{images/7_lazoabiertoVref.jpeg}
+    \caption{Tensión de referencia establecida a frecuencias medias ($1\kHz$) a lazo abierto.}
+    \label{fig:7_la_ref}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \subfloat[Cota inferior a $70\Hz$ ($-3\dB$)]{\includegraphics[width=0.48\linewidth]{images/7_lazoabiertocotainferior70hz.jpeg}}\hfil
+    \subfloat[Cota inferior a $95\Hz$ ($-2\dB$)]{\includegraphics[width=0.48\linewidth]{images/7_lazoabiertocotainferior95hz.jpeg}}
+    \caption{Oscilogramas correspondientes al límite inferior de la respuesta en frecuencia a lazo abierto.}
+    \label{fig:7_la_inf}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \subfloat[Cota superior a $85\kHz$ ($-2\dB$)]{\includegraphics[width=0.48\linewidth]{images/7_lazoabiertocotasuperior85khz.jpeg}}\hfil
+    \subfloat[Cota superior a $115\kHz$ ($-3\dB$)]{\includegraphics[width=0.48\linewidth]{images/7_lazoabiertocotasuperior115khz.jpeg}}
+    \caption{Oscilogramas correspondientes al límite superior de la respuesta en frecuencia a lazo abierto.}
+    \label{fig:7_la_sup}
+\end{figure}
+
+\subsection{Análisis a Lazo Cerrado}
+Con la realimentación negativa activada, se fijó una nueva referencia de $V_{o(1\kHz)} = 6\V$ (ver Figura \ref{fig:7_lc_ref}). Las frecuencias de corte se determinaron para los umbrales de $4,7658\V$ ($-2\dB$) y $4,242\V$ ($-3\dB$). Los oscilogramas obtenidos se presentan en las Figuras \ref{fig:7_lc_inf} y \ref{fig:7_lc_sup}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\linewidth]{images/7_lazoacerradoVref.jpeg}
+    \caption{Tensión de referencia establecida a frecuencias medias ($1\kHz$) a lazo cerrado.}
+    \label{fig:7_lc_ref}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \subfloat[Cota inferior a $22\Hz$ ($-2\dB$)]{\includegraphics[width=0.48\linewidth]{images/7_lazocerradocotainferior_-2db.jpeg}}\hfil
+    \subfloat[Cota inferior a $18\Hz$ ($-3\dB$)]{\includegraphics[width=0.48\linewidth]{images/7_lazocerradocotainferior_-3db.jpeg}}
+    \caption{Oscilogramas correspondientes al límite inferior de la respuesta en frecuencia a lazo cerrado.}
+    \label{fig:7_lc_inf}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \subfloat[Cota superior a $1,7\MHz$ ($-2\dB$)]{\includegraphics[width=0.48\linewidth]{images/7_lazocerradocotasuperior_-2db.jpeg}}\hfil
+    \subfloat[Cota superior a $2\MHz$ ($-3\dB$)]{\includegraphics[width=0.48\linewidth]{images/7_lazocerradocotasuperior_-3db.jpeg}}
+    \caption{Oscilogramas correspondientes al límite superior de la respuesta en frecuencia a lazo cerrado.}
+    \label{fig:7_lc_sup}
+\end{figure}
+
+Los valores de frecuencia experimentales obtenidos para ambas configuraciones se detallan de forma comparativa en la Tabla \ref{tab:respuesta_frecuencia_completa}.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \caption{Resultados experimentales del barrido de frecuencia.}
+    \label{tab:respuesta_frecuencia_completa}
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Configuración} & \textbf{Ref. $V_{o}$} & \textbf{Atenuación} & \textbf{$f_L$ (Inf.)} & \textbf{$f_H$ (Sup.)} \\
+        \midrule
+        Lazo Abierto  & $5\V$ & $-2\dB$ & $95\Hz$ & $85\kHz$ \\
+                      &       & $-3\dB$ & $70\Hz$ & $115\kHz$ \\
+        \midrule
+        Lazo Cerrado  & $6\V$ & $-2\dB$ & $22\Hz$ & $1,7\MHz$ \\
+                      &       & $-3\dB$ & $18\Hz$ & $2\MHz$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Experimento 8. Determinación de la respuesta en frecuencia mediante el empleo de una onda cuadrada}
+
+Este método indirecto permite estimar el ancho de banda superior de un amplificador in el dominio del tiempo mediante la medición del tiempo de crecimiento ($t_c$) de la señal ante una excitación escalón. El flanco de subida se evaluó entre el $10\percent$ y el $90\percent$ de la amplitud total utilizando el magnificador horizontal $\times10$ del osciloscopio Protek P-2520 (ver Figuras \ref{fig:8_tc_la} y \ref{fig:8_tc_lc}).
+
+\begin{figure}[H]
+    \centering
+    \subfloat[Lazo Abierto ($t_{c} = 3,99\us$)]{\includegraphics[width=0.48\linewidth]{images/8_tclazoabierto.jpeg}\label{fig:8_tc_la}}\hfil
+    \subfloat[Lazo Cerrado ($t_{c} = 0,159\us$)]{\includegraphics[width=0.48\linewidth]{images/8_tclazocerrado.jpeg}\label{fig:8_tc_lc}}
+    \caption{Medición del tiempo de crecimiento ($10\percent$ al $90\percent$) con el magnificador horizontal activado.}
+    \label{fig:8_tiempos_crecimiento}
+\end{figure}
+
+Para obtener un valor con rigor metrológico, el tiempo de crecimiento medido debe ser corregido sustrayendo la contribución del tiempo de respuesta del propio instrumento, determinado a partir de su ancho de banda nominal ($20\MHz$):
+\begin{equation}
+    t_{c(\text{osc})} = \frac{0,35}{20\MHz} = 17,5\ns = 0,0175\us
+\end{equation}
+
+El tiempo de crecimiento real del amplificador se calcula aplicando la ecuación de corrección cuadrática:
+\begin{equation}
+    t_{c(\text{amp})} = \sqrt{[t_{c(\text{medido})}]^2 - [t_{c(\text{osc})}]^2}
+\end{equation}
+
+\subsection{Cálculos para la condición de Lazo Abierto}
+A partir del valor registrado de $t_{c(\text{medido\_LA})} = 3,99\us$:
+\begin{equation}
+    t_{c(\text{amp\_LA})} = \sqrt{(3,99\us)^2 - (0,0175\us)^2} \approx 3,99\us
+\end{equation}
+Dado que el flanco de subida observado presenta una transición netamente redondeada, la caída de la respuesta en frecuencia es exponencial ($k = 0,35$). El ancho de banda resultante es:
+\begin{equation}
+    BW_{\text{LA}} = \frac{0,35}{3,99\us} \approx 87,72\kHz
+\end{equation}
+
+\subsection{Cálculos para la condición de Lazo Cerrado}
+Para la configuración realimentada, se midió un tiempo de crecimiento notablemente menor, alcanzando $t_{c(\text{medido\_LC})} = 0,159\us = 159\ns$. Aplicando la corrección instrumental:
+\begin{equation}
+    t_{c(\text{amp\_LC})} = \sqrt{(159\ns)^2 - (17,5\ns)^2} \approx 158,03\ns
+\end{equation}
+La introducción de la realimentación negativa altera la respuesta en alta frecuencia, provocando una caída con sobreimpulso ($k = 0,4$), lo cual se condice con la dinámica de la señal en la Figura \ref{fig:8_tc_lc}. El ancho de banda para el lazo cerrado es:
+\begin{equation}
+    BW_{\text{LC}} = \frac{0,4}{158,03\ns} \approx 2,53\MHz
+\end{equation}
+
+Los resultados de ambos enfoques se contrastan en la Tabla \ref{tab:comparativa_metodos}.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \caption{Comparación de los resultados de ancho de banda.}
+    \label{tab:comparativa_metodos}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Configuración} & \textbf{$BW$ (Barrido $-3\dB$)} & \textbf{$BW$ (Temporal)} & \textbf{Desviación} \\
+        \midrule
+        Lazo Abierto & $115,00\kHz$ & $87,72\kHz$ & $23,7\percent$ \\
+        Lazo Cerrado & $2,00\MHz$   & $2,53\MHz$  & $26,5\percent$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Conclusiones}
+
+Tras la ejecución del presente trabajo práctico, se elaboraron las siguientes conclusiones analíticas en respuesta a los ejes sugeridos por la cátedra:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Corrección por cambio de rango en escalas logarítmicas:} Si durante la medición de la ganancia en decibeles el operador se ve obligado a modificar el rango del voltímetro analógico (como el instrumento UNIVO empleado), se debe realizar una corrección aditiva o sustractiva directa. Cada salto en el selector introduce un factor de atenuación o amplificación interno fijo (típicamente escalones de $+10\dB$ o $+20\dB$) especificado en el panel frontal, el cual debe sumarse algebraicamente a la lectura de la aguja para normalizar el valor de dBu real de la señal.
+    
+    \item \textbf{Diferencias operativas con instrumental digital:} La utilización de un multímetro digital con capacidad de medición en dB simplifica el procedimiento al realizar el cálculo logarítmico de dBu o dBm de forma interna mediante su ADC y firmware. Esto elimina los errores humanos de paralaje y la necesidad de calcular correcciones manuales. No obstante, el instrumental analógico aventaja al digital durante el barrido continuo del Experimento 7, ya que la inercia de la aguja permite identificar de manera inmediata las frecuencias de corte exactas, un fenómeno que en pantallas digitales se ve enmascarado por la tasa de refresco del display.
+    
+    \item \textbf{Ventajas del uso de escalas en decibeles:} El empleo de unidades logarítmicas en ingeniería electrónica presenta tres ventajas fundamentales: transforma operaciones complejas de multiplicación y división de ganancias en simples sumas y restas lineales; permite comprimir rangos dinámicos sumamente amplios (facilitando el análisis de señales desde hertz hasta megahertz en un mismo gráfico); y se acopla de manera directa a la representación asintótica de los diagramas de Bode.
+    
+    \item \textbf{Efectos de la topología de realimentación sobre las impedancias terminales:} El circuito ensayado implementa una realimentación negativa de tensión en serie. Con respecto a la impedancia de entrada, la teoría dicta que la mezcla en serie incrementa su valor por el factor de desensibilización $(1 + A\cdot B)$. Esto fue validado experimentalmente en el Experimento 2, donde la resistencia de entrada efectiva aumentó notablemente debido a que la tensión devuelta por el lazo se resta directamente en la malla de entrada, reduciendo la corriente neta demandada al generador de señales.
+    
+    \item \textbf{Compromiso del incremento del ancho de banda:} El notable ensanchamiento del ancho de banda operativo (que a $-3\dB$ se extendió desde los $115\kHz$ en lazo abierto hasta los $2\MHz$ en lazo cerrado) tiene como costo directo un severo sacrificio en la ganancia de tensión de banda media, la cual cayó drásticamente de un valor original de $224$ a un valor de lazo cerrado de $14$. Esto ratifica la invariabilidad del producto Ganancia-Ancho de banda ($GBW$) en sistemas lineales activos.
+    
+    \item \textbf{Teorema de máxima transferencia y potencia disponible:} A pesar de que la realimentación disminuye drásticamente la resistencia interna de salida del amplificador ($R_o' = 27,27\ohm$), esto no significa que el circuito genere internamente mayor potencia neta. Lo que ocurre, de acuerdo al teorema de máxima transferencia, es que el circuito robustece su comportamiento como fuente ideal de tensión. Esto le permite transferir de forma eficiente su máxima energía a cargas de baja impedancia (como la de $33\ohm$ ensayada) sin provocar una caída prematura del nivel de tensión ni saturar los transistores, optimizando el rendimiento simétrico en regímenes de alta demanda de corriente.
+\end{itemize}
+
+\section{Instrumental y Guías de Ensayo}
+
+Para la correcta ejecución de las experiencias prácticas y la adquisición de datos en el laboratorio, se dispuso de los siguientes módulos didácticos y equipos de medición de precisión:
+
+\subsection{Módulos y Circuitos Bajo Ensayo}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/1 circ.png}
+    \caption{Placa de circuito impreso correspondiente al amplificador transistorizado de dos etapas empleado durante los Experimentos 1 al 4.}
+    \label{fig:placa_experimentos_1_4}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/5 3.png}
+    \caption{Placa auxiliar con accesorios de acoplamiento y red de realimentación negativa utilizada para los Experimentos 5 al 7.}
+    \label{fig:placa_experimentos_5_7}
+\end{figure}
+
+\subsection{Equipos de Medición y Accesorios}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/analogico.jpg}
+    \caption{Osciloscopio analógico Protek P-2520 de $20\ MHz$ utilizado para la visualización, ajuste de máxima excursión simétrica y análisis temporal de las señales.}
+    \label{fig:osciloscopio_protek}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/puntas.jpg}
+    \caption{Puntas de prueba pasivas para osciloscopio con factor de atenuación de línea $\times10$ fijas.}
+    \label{fig:puntas_osciloscopio}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/Untitled.jpg}
+    \caption{Voltímetro/Multímetro analógico de bajas frecuencias marca UNIVO con escalas logarítmicas trazadas en decibeles ($\text{dB}$).}
+    \label{fig:medidor_univo}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/Mult.jpg}
+    \caption{Multímetro digital con capacidad de medición de valor eficaz verdadero (True RMS) utilizado para verificar las tensiones de CC y CA.}
+    \label{fig:multimetro_digital_rms}
+\end{figure}
+
+\newpage
+
+\begin{table*}[t]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \caption{Grilla de Evaluación}
+    \begin{tabular}{|c|p{10.5cm}|c|c|c|c|c|}
+    \hline
+    \textbf{ID} & \textbf{Criterio de Evaluación} & \textbf{\begin{tabular}[c]{@{}c@{}}\%Obt.\\ ECG\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}\%Obt.\\ EO1\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}\%Obt.\\ EO2\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}\%Obt.\\ ED\end{tabular}} & \textbf{\%max} \\ \hline
+    CEval 1 & Identifica los datos necesarios para determinar especificaciones de los instrumentos disponibles & & & & & 5\% \\ \hline
+    CEval 8 & Identifica los elementos necesarios para realizar el trabajo requerido & & & & & 5\% \\ \hline
+    CEval 10 & Adquiere los conocimientos necesarios para la correcta implementación del procedimiento de medición & & & & & 5\% \\ \hline
+    CEval 5 & Trabaja en forma grupal para completar todas las tareas establecidas en el procedimiento indicado para la realización del trabajo práctico & & & & & 10\% \\ \hline
+    CEval 11 & Realiza los cálculos necesarios para determinar de forma empírica los parámetros de los amplificadores en cada una de las configuraciones planteadas & & & & & 5\% \\ \hline
+    CEval 13 & Realiza los cálculos requeridos para determinar los parámetros del amplificador en las configuraciones planteadas de forma analítica & & & & & 5\% \\ \hline
+    CEval 14 & Realiza las mediciones para determinar los parámetros del amplificador en las configuraciones planteadas de forma empírica & & & & & 10\% \\ \hline
+    CEval 23 & Hace búsqueda y selección de información relevante para validar las mediciones realizadas & & & & & 5\% \\ \hline
+    CEval 4 & Documenta con información precisa el resultado de las mediciones. & & & & & 10\% \\ \hline
+    CEval 12 & Evalúa los resultados de las mediciones para determinar la validez de las mismas & & & & & 10\% \\ \hline
+    CEval 3 & Realiza el informe técnico con información precisa para dar a conocer los resultados de las mediciones & & & & & 10\% \\ \hline
+    CEval 7 & Expone de forma grupal inconvenientes, experiencia generada y conclusiones acerca del trabajo realizado & & & & & 10\% \\ \hline
+    CEval 32 & Expone de forma individual inconvenientes, experiencia generada y conclusiones acerca del trabajo realizado & & & & & 10\% \\ \hline
+    & \textbf{TOTAL} & & & & & \textbf{100\%} \\ \hline
+    \end{tabular}
+    \label{tab:grilla_evaluacion}
+\end{table*}
+
+\end{document}

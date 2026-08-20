@@ -1,0 +1,439 @@
+\documentclass{plantilla}
+
+\usepackage[caption=false]{subfig}
+
+\titulo{Error e Incertidumbre en la medición de tensión, corriente y resistencia.}
+\autores{Ernst Pedro, Rao Valentino}
+\materia{Medidas Electrónicas I}
+\comision{4R2}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este documento detalla la contrastación de un voltímetro analógico para eliminar su error sistemático y verificar su clase, la medición de resistencias de bajo valor empleando el método de cuatro terminales, y la medición de un sistema de puesta a tierra mediante un telurímetro. En todos los procedimientos se aplicaron las especificaciones de los fabricantes para determinar la incertidumbre final de cada medición.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Contrastación, Error Sistemático, Índice de Clase, Incertidumbre, Método de 4 Terminales, Puesta a Tierra, Telurímetro.
+\end{IEEEkeywords}
+
+\section{Introducción}
+En las mediciones electrónicas, es fundamental conocer y cuantificar los errores instrumentales para garantizar la validez de los resultados. Este trabajo práctico aborda experimentalmente la determinación de errores e incertidumbres en tres escenarios de medición directa e indirecta.
+
+\section{Experimento 1}
+
+Como etapa inicial del procedimiento experimental, se procedió al armado del esquema de mediciones detallado en la siguiente figura. Dicho montaje consiste en conectar en paralelo el instrumento bajo prueba (voltímetro analógico, $V_A$) y el instrumento patrón de referencia (voltímetro digital, $V_D$) a los bornes de una fuente de alimentación de corriente continua de tensión variable.
+
+\begin{figure}[H]
+\centering
+\resizebox{0,35\textwidth}{!}{%
+\begin{circuitikz}
+\tikzstyle{every node}=[font=\fontsize{6.3pt}{8.1pt}\selectfont]
+\draw (5.5,12.875) to[american voltage source,l={ \fontsize{6.8pt}{8.9pt}\selectfont Vcc}] (5.5,10);
+\draw[-latex] (5.1, 10.9) -- (5.9, 12.0);
+\draw (7.5,12.875) to[rmeter, t={ \fontsize{7pt}{8.9pt}\selectfont $V_D$}] (7.5,10);
+\draw (5.5,12.875) to[short] (10,12.875);
+\draw (5.5,10) to[short] (10,10);
+\draw (10,12.875) to[rmeter, t={ \fontsize{7pt}{8.9pt}\selectfont $V_A$}] (10,10);
+\end{circuitikz}
+}%
+\caption{Circuito a implementar (fuente variable)}
+\label{fig:my_label}
+\end{figure}
+
+Para la selección del instrumento patrón se siguió el criterio metrológico que establece que su incertidumbre máxima (o error límite admisible) debe ser significativamente menor que la del instrumento bajo ensayo. En la práctica, se requiere una relación de exactitud (TUR - \textit{Test Uncertainty Ratio}) de al menos 4:1 (es decir, el patrón debe ser al menos 4 veces más exacto). Dado que el voltímetro analógico bajo prueba posee una clase declarada de $2,5$ con un fondo de escala de $30\V$ (lo que implica un error límite admisible de $\pm 0,75\V$), el multímetro digital patrón (UNI-T UT89X) cumple ampliamente con esta condición, ya que su exactitud en corriente continua es de $\pm(0,5\% + 2\text{ dígitos})$, lo cual representa un error máximo del orden de $\pm 0,095\V$ en el punto de medición de $15\V$.
+
+Una vez conectado, se inició el proceso de relevamiento. La metodología adoptada consiste en variar de forma fina y gradual la tensión entregada por la fuente, con el objetivo de hacer coincidir el índice de lectura (aguja) del voltímetro analógico exactamente con las divisiones principales de su escala. Para cada uno de estos puntos de calibración, se procedió a registrar el valor que marcaba el voltimetro digital.
+
+Efectuaremos primero una pasada ascendente desde 0V hasta 15V, para luego realizar otra pasada descendente desde 15V hasta 0V.
+
+Finalmente, se calculó el error absoluto en cada punto de calibración evaluando la diferencia entre el valor nominal de la escala y la magnitud indicada por el voltímetro digital. Dado que cada punto cuenta con dos determinaciones de error, se adoptó el criterio de tomar el valor mas alto de ambos.
+
+$$\Delta V = V_L - V_{D_{MAYOR}}$$
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{2.5}
+\setlength{\tabcolsep}{2pt}
+\resizebox{0,5\textwidth}{!}{%
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{$V_L$} [$V$] & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} \\ \hline
+$V_D$ (ascendente) [$V$] & \textbf{1,005} & \textbf{2,032} & \textbf{3,1} & \textbf{4,081} & \textbf{5,115} & \textbf{6,18} & \textbf{7,2} & \textbf{8,22} & \textbf{9,34} & \textbf{10,32} & \textbf{11,11} & \textbf{12,25} & \textbf{13,29} & \textbf{14,27} & \textbf{15,29} \\ \hline
+$V_D$ (descendente) [$V$] & \textbf{1,025} & \textbf{2,068} & \textbf{3,107} & \textbf{4,11} & \textbf{5,09} & \textbf{6,16} & \textbf{7,19} & \textbf{8,26} & \textbf{9,3} & \textbf{10,33} & \textbf{11,21} & \textbf{12,18} & \textbf{13,25} & \textbf{14,34} & \textbf{15,28} \\ \hline
+$\Delta V$ & \textbf{0,025} & \textbf{0,068} & \textbf{0,107} & \textbf{0,110} & \textbf{0,115} & \textbf{0,180} & \textbf{0,200} & \textbf{0,260} & \textbf{0,340} & \textbf{0,330} & \textbf{0,210} & \textbf{0,250} & \textbf{0,290} & \textbf{0,340} & \textbf{0,290} \\ \hline
+\end{tabular}%
+}
+\caption{Registro de mediciones para la contrastación del voltímetro}
+\label{tab:mediciones_contrastacion}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    % Rótulo de la gráfica
+    \resizebox{0.5\textwidth}{!}{%
+    \begin{tabular}{|l|l|l|l|}
+    \hline
+    \textbf{Inst. Contrastado} & \textbf{Patrón} & \textbf{Fecha} & \textbf{Operadores} \\ \hline
+    Marca: GANZ Univo & Marca: UNI-T & \multirow{2}{*}{04/06} & Ernst Pedro \\
+    Nro: 8034 & Modelo: UT89X &  & Rao Valentino \\ \hline
+    \end{tabular}%
+    }
+    
+    \vspace{0.5cm}
+    
+    % Gráfica de corrección
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.9\linewidth,
+            height=6.8cm,
+            title={\textbf{Curva de Contrastación}},
+            xlabel={Escala ($V_L$) [V]},
+            xmin=0, xmax=15.5,
+            ymin=-0.4, ymax=0.4,
+            xtick={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15},
+            % Usamos yticklabels sin el signo negativo para simular la grilla original
+            ytick={-0.4, -0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.4},
+            yticklabels={0.4, 0.3, 0.2, 0.1, 0, 0.1, 0.2, 0.3, 0.4},
+            grid=both,
+            grid style={dashed, gray!50},
+            major grid style={solid, gray!70},
+            minor tick num=4, % Subdivisiones
+            mark size=2pt,
+            legend pos=south east,
+            axis x line=middle, % Pone el eje X en y=0
+            axis y line=left,
+            clip=false % Permite agregar texto fuera del recuadro
+        ]
+        
+        % Textos de Sumar y Restar pegados al eje Y
+        \node[anchor=south east, font=\bfseries] at (axis cs: 0, 0.31) {Sumar (V)};
+        \node[anchor=north east, font=\bfseries] at (axis cs: 0, -0.31) {Restar (V)};
+        
+        \addplot[
+            color=blue,
+            mark=*,
+            thick
+        ] coordinates {
+            (0,0)
+            (1, 0.025)
+            (2, 0.068)
+            (3, 0.107)
+            (4, 0.110)
+            (5, 0.115)
+            (6, 0.180)
+            (7, 0.200)
+            (8, 0.260)
+            (9, 0.340)
+            (10, 0.330)
+            (11, 0.210)
+            (12, 0.250)
+            (13, 0.290)
+            (14, 0.340)
+            (15, 0.290)
+        };
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Curva de corrección a aplicar sobre las lecturas del voltímetro GANZ Univo.}
+    \label{fig:curva_contrastacion}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    % Primera sub-imagen (48% del ancho de la columna)
+    \subfloat[Primera medición.]{\includegraphics[width=0.48\linewidth]{images/IMG_3121.png}\label{fig:medicion1}}
+    \hfil % Espacio elástico entre las fotos
+    % Segunda sub-imagen (48% del ancho de la columna)
+    \subfloat[Segunda medición.]{\includegraphics[width=0.48\linewidth]{images/IMG_3122.png}\label{fig:medicion2}}
+    
+    \caption{Resultados obtenidos en los ensayos de tensión del voltímetro.}
+    \label{fig:mediciones_totales}
+\end{figure}
+
+Ahora procederemos a calcular el índice de clase usando la siguiente expresión:
+
+$$\text{Clase} = \dfrac{|\text{Error absoluto máximo}|}{\text{Valor de fondo de escala}}\cdot 100 $$
+
+Donde el valor de fondo de escala es de $30\V$, ya que es el fondo de medición del rango que efectivamente se utilizó en el instrumento analógico bajo ensayo. Por lo tanto:
+
+$$\text{Clase} = \dfrac{|0,340|}{30}\cdot 100 = 1,133\%$$
+
+El índice de clase del voltímetro GANZ Univo, indicado en la esquina inferior izquierda de su cuadrante, es de $2,5$ (es decir, el fabricante garantiza un error máximo admisible del $2,5\%$ del fondo de escala, lo que equivale a $\pm 0,75\V$). Dado que nuestro valor máximo calculado ($1,133\%$) es inferior a la especificación de clase del fabricante ($2,5\%$), se verifica de manera satisfactoria que el instrumento cumple con su clase de exactitud declarada.
+
+\section{Experimento 2}
+
+Para esta experiencia solicitaremos en el pañol del laboratorio central el siguiente circuito, el cual cumple con la condicion de ser una fuente de corriente constante que puede ajustarse a valores proximos a $100$ mA.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/Circuito experimento 2.png}
+    \caption{Generador de corriente constante (esquema del circuito interno)}
+    \label{fig:circuito_lm317}
+\end{figure}
+
+Para realizar la medición de la resistencia de la probeta se utiliza el método de 4 terminales (o método de Kelvin). Este método requiere separar el circuito de inyección de corriente del de medición de tensión. A continuación se presenta el esquema de conexión de los instrumentos para realizar la medición:
+
+\begin{figure}[H]
+\centering
+\resizebox{0.45\textwidth}{!}{%
+\begin{circuitikz}[scale=0.85, transform shape]
+    % Fuente de 12V
+    \draw (0,2) to[battery2, l=$12\text{ V}$] (0,0);
+    
+    % Generador de Corriente (LM317)
+    \draw (0,2) -- (1.5,2) node[above] {+}
+          (0,0) -- (1.5,0) node[below] {-};
+    \draw (1.5, -0.5) rectangle (4.5, 2.5) node[pos=0.5, align=center] {Generador de\\Corriente Constante\\(LM317)};
+    
+    % Salida del generador de corriente
+    \draw (4.5, 2) -- (5.5, 2) node[above] {$I_+$};
+    \draw (4.5, 0) -- (5.5, 0) node[below] {$I_-$};
+    
+    % Amperímetro para medir la corriente inyectada
+    \draw (5.5, 2) to[rmeter, t=$A$] (7.5, 2);
+    
+    % Probeta de cable
+    \draw[ultra thick, black!70] (7.5, 1) -- (11.5, 1) node[right] {Probeta ($R_x$)};
+    
+    % Conexiones de corriente (bornes externos)
+    \node[circle, fill=red, inner sep=2pt, label=above:{\small $C_1$}] (C1) at (8, 1) {};
+    \node[circle, fill=black, inner sep=2pt, label=above:{\small $C_2$}] (C2) at (11, 1) {};
+    
+    % Conexiones de tensión (bornes internos)
+    \node[circle, fill=red!60!yellow, inner sep=1.5pt, label=below:{\small $P_1$}] (P1) at (8.8, 1) {};
+    \node[circle, fill=black!60!yellow, inner sep=1.5pt, label=below:{\small $P_2$}] (P2) at (10.2, 1) {};
+    
+    % Cerrar lazo de corriente
+    \draw (7.5, 2) -- (8, 2) -- (C1);
+    \draw (C2) -- (11, 0) -- (5.5, 0);
+    
+    % Voltímetro en paralelo (bornes internos)
+    \draw (P1) -- (8.8, -1.5) to[rmeter, t=$V$] (10.2, -1.5) -- (P2);
+\end{circuitikz}
+}%
+\caption{Esquema de conexión para la medición de 4 terminales (Kelvin)}
+\label{fig:esquema_conexion_4t}
+\end{figure}
+
+La probeta a ensayar consiste en un tramo de cable de longitud conocida. Por razones prácticas se dispone en forma de un rollo y para que no se comporte como una bobina, conviene emplear un arrollamiento no inductivo, el cual se consigue plegando el cable por la mitad y luego arrollando el conjunto.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/IMG_3117.png}
+    \caption{Dimensiones del cable}
+    \label{fig:cable_probeta}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/IMG_3116.png}
+    \caption{Generador de corriente constante del pañol}
+    \label{fig:generador_panol}
+\end{figure}
+
+Ahora procederemos a conectarlo a la fuente del laboratorio central con un valor de $12V$ para luego ajustar, mediante el potenciometro de $100 \Omega$, el valor de la corrinte de salida lo mas proximo a $100$ mA.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/IMG_3110.png}
+    \caption{Medicion de corriente de salida en una escala de $600$ mA}
+    \label{fig:medicion_corriente}
+\end{figure}
+
+Una vez ajustado y medido el valor de la corriente, medimos la tensión a los bornes de salida
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/IMG_3113.png}
+    \caption{Medicion de tension de salida en una escala de $600$ mV}
+    \label{fig:medicion_tension}
+\end{figure}
+
+Con estos valores podemos consignar el valor de la resistencia de la probeta, siendo esta:
+
+$$R = \dfrac{V}{I} = \dfrac{104\text{mV}}{100,2\text{mA}}$$
+
+$$R=1,0379 \, \Omega$$
+
+Ahora calculamos la incertidumbre parcial con los valores obtenidos de la hoja de datos del multímetro.
+
+La incertidumbre de nuestro multímetro para tensión en corriente continua es de:
+
+$$\text{Accuracy}_{VCC}=\pm(0,5 \% + 4) $$
+
+Y la incertidumbre para medición de corriente en corriente continua es de:
+
+$$\text{Accuracy}_{ICC}=\pm (0,8 \% + 8)$$
+
+La incertidumbre en la determinación de la resistencia por el método propuesto se vincula con los errores que pueden estar presentes en cada una de las mediciones implicadas en el procedimiento. En este caso hay dos mediciones que se han efectuado, una de corriente y una de tensión, y las dos se hacen con el multímetro. El valor de la resistencia resulta ser el cociente entre la tensión y la corriente, por ende, el error relativo máximo total es la suma de los errores relativos máximos parciales (*), es decir:
+
+$$\frac{\Delta R}{R} = \frac{\Delta V}{V} + \frac{\Delta I}{I}$$
+
+Aplicando esta expresión, determinamos los valores de incertidumbre parciales y el error final, volcándolos en la siguiente tabla:
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \resizebox{0.5\textwidth}{!}{%
+        \begin{tabular}{|c|c|c|c|c|} \hline
+         & $X$ & $\Delta X$ & $\dfrac{\Delta X}{X}$ & $\dfrac{\Delta X}{X} \cdot100$ \\ \hline
+        $\textbf{V}$ & $104\text{ mV}$ & $0,9200\text{ mV}$ & $0,0088$ & $0,88\%$ \\ \hline
+        $\textbf{I}$ & $100,2\text{ mA}$ & $1,6016\text{ mA}$ & $0,0159$ & $1,59\%$ \\ \hline
+        $\textbf{R}$ & $1,0379\,\Omega$ & ${0,0256\,\Omega}$ & $0,0247$ & $2,47\%$ \\ \hline
+        \end{tabular}%
+        }
+    \caption{Incertidumbres parciales y totales de la medición indirecta}
+    \label{tab:incertidumbres_parciales}
+\end{table}
+
+Por lo tanto, el valor final de la resistencia de la probeta expresado con su respectiva incertidumbre absoluta es:
+$$R = (1,038 \pm 0,026)\,\Omega$$
+
+\section{Experimento 3}
+
+El objetivo de esta última experiencia es determinar la resistencia del sistema de puesta a tierra del Laboratorio Central de Electrónica. Para ello, empleamos un instrumento específico llamado telurímetro (marca UNI-T, modelo UT522), el cual se basa en el método de caída de potencial para realizar mediciones directas. 
+
+A diferencia del experimento anterior, este equipo inyecta una corriente alterna de baja frecuencia en lugar de corriente continua. Esto es necesario para evitar errores de medición causados por la polarización y las reacciones electrolíticas que se producirían en el suelo al paso de la corriente.
+
+\subsection{Procedimiento y Montaje}
+Dado que la medición se realizó dentro del laboratorio central de electrónica, donde el suelo es de baldosas y no permite clavar los electrodos auxiliares (jabalinas), se adaptó el método de contacto. Se utilizaron dos planchas de acero de $20\text{ cm} \times 20\text{ cm}$ apoyadas sobre paños humedecidos con agua para reducir la resistencia de contacto con el suelo.
+
+El terminal correspondiente a la jabalina a ensayar (E) se conectó al punto de acceso de la malla de tierra del laboratorio, ubicado debajo del pizarrón de la entrada. Los electrodos auxiliares de plancha se conectaron a los terminales de potencial (P) y corriente (C), cada electrodo se separo del otro aproximandamente $10$ $m$ y cuidando que los cables no se sobrepongan el uno sobre el otro para no generar un error inducido por la corriente que circula por los mismos.
+
+
+\subsection{Resultados y Cálculo de Incertidumbre}
+Una vez encendido el equipo, se seleccionó inicialmente la escala de $40\,\Omega$ mediante el selector rotativo y se presionó el botón ``TEST''.
+
+El valor de resistencia de puesta a tierra medido fue:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/medida_79_ohm.jpeg}
+    \caption{Medición de la resistencia puesta a tierra del laboratorio central}
+    \label{fig:Medición interior}
+\end{figure}
+
+$$R_{jabalina} = \text{00.79}\,\Omega$$
+
+A partir de la hoja de especificaciones del fabricante, para el rango de $40\,\Omega$, la exactitud se especifica como $\pm(2.0\% + 20)$. Esto significa que la incertidumbre total está compuesta por un error proporcional (el $2,0\%$ de la lectura) y un error fijo de cuantización que corresponde a 20 cuentas del dígito menos significativo (LSB).
+
+Dado que en el display la lectura es de $00.79$, la resolución (el peso del LSB) es de $0,01\,\Omega$. Calculando la incertidumbre absoluta:
+
+$$\Delta R = \left( R_{medido} \cdot \frac{2,0}{100} \right) + (20 \cdot \text{Resolución})$$
+$$\Delta R = \left( 0,79\,\Omega \cdot 0,02 \right) + (20 \cdot 0,01\,\Omega)$$
+$$\Delta R = 0,0158\,\Omega + 0,20\,\Omega = 0,2158\,\Omega$$
+
+Redondeando el valor para mantener la coherencia con las cifras significativas y la resolución de nuestra medición, adoptamos una incertidumbre absoluta de $0,22\,\Omega$. 
+
+Finalmente, el resultado de la medición del sistema de puesta a tierra expresado con su respectivo grado de incertidumbre es:
+$$R_{jabalina} = (0,79 \pm 0,22)\,\Omega$$
+
+\subsection{Medición en terreno natural}
+Adicionalmente, se realizó una segunda prueba, pero esta vez clavando los electrodos (jabalina y auxiliares) directamente en el suelo exterior de tierra, con 3 electrodos cada 10 metros, esta puesta a tierra corresponde a la propia de la facultad. Esto nos permite aplicar el método convencional sin necesidad de simular la resistencia de contacto con los paños húmedos.
+
+Al realizar la prueba manteniendo la escala en $40\,\Omega$, el telurímetro indicó un valor considerablemente menor:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/medida_exterior.jpeg}
+    \caption{Medición de puesta a tierra con electrodos clavados en suelo natural.}
+    \label{fig:Medición exterior}
+\end{figure}
+
+$$R_{exterior} = 0,28\,\Omega$$
+
+Dado que se utilizó el mismo rango de medición, las especificaciones de exactitud se mantienen en $\pm(2.0\% + 20)$. Realizando el cálculo de incertidumbre para este nuevo valor medido:
+
+$$\Delta R = \left( R_{medido} \cdot \frac{2,0}{100} \right) + (20 \cdot \text{Resolución})$$
+$$\Delta R = \left( 0,28\,\Omega \cdot 0,02 \right) + (20 \cdot 0,01\,\Omega)$$
+$$\Delta R = 0,0056\,\Omega + 0,20\,\Omega = 0,2056\,\Omega$$
+
+Siguiendo el mismo criterio de redondeo utilizado en la medición anterior para respetar la resolución del instrumento ($0,01\,\Omega$), adoptamos una incertidumbre absoluta de $0,21\,\Omega$.
+
+Por lo tanto, el resultado final para la medición en la tierra exterior expresado con su incertidumbre es:
+$$R_{exterior} = (0,28 \pm 0,21)\,\Omega$$
+
+\section{Conclusión}
+A partir del trabajo práctico realizado, se pueden extraer las siguientes conclusiones organizadas por experimento, dando respuesta a los interrogantes planteados en la guía de la cátedra.
+
+\textbf{Experimento 1: Contrastación de instrumental} \\
+Durante la contrastación del voltímetro analógico, la realización de una doble pasada (ascendente y descendente) demostró ser fundamental para evidenciar y promediar los errores causados por la histéresis magnética y el rozamiento mecánico en los pivotes del sistema indicador. Asimismo, si se hubieran realizado múltiples series de pasadas, se podría haber aplicado un tratamiento estadístico riguroso, lo cual ayudaría a reducir el impacto de los errores aleatorios y mejoraría notablemente la precisión de la curva de contrastación obtenida. 
+
+Es importante destacar que la curva de contrastación generada tiene una validez temporal limitada. Factores como el envejecimiento térmico de los componentes, vibraciones, estrés mecánico en los resortes antagonistas o condiciones de humedad alteran la respuesta del instrumento con el tiempo, lo que hace indispensable que los laboratorios implementen rutinas de calibración periódica de su dotación.
+
+\textbf{Experimento 2: Medición de resistencia y método de 4 terminales} \\
+Para la medición de resistencias de bajo valor, el uso del generador de corriente constante basado en el circuito integrado LM317 resultó altamente efectivo. Este regulador opera manteniendo una tensión de referencia estable de 1,25V entre su terminal de salida y su terminal de ajuste; al colocar una resistencia fija en esa malla, se fuerza la circulación de una corriente de prueba estable (aproximadamente $100\text{ mA}$) que es independiente de las variaciones de la carga.
+
+El uso de este generador combinado con el método de cuatro terminales presenta una ventaja insuperable frente a los métodos convencionales (como el óhmetro común): al separar los terminales de inyección de corriente de los terminales de medición de potencial, se elimina por completo el gran error introducido por la resistencia de los cables de prueba y las impredecibles resistencias de contacto. 
+
+\textbf{Experimento 3: Medición de puesta a tierra e incertidumbres} \\
+Enfocándonos en el sistema de puesta a tierra, se evidenció nuevamente la ventaja de utilizar un método de cuatro terminales (implementado internamente por el telurímetro). En este caso, el uso de corriente alterna de baja frecuencia por parte del equipo demostró ser crítico para evitar errores por polarización y reacciones electrolíticas en el suelo, fenómenos que distorsionarían la lectura si se usara corriente continua.
+
+Por otro lado, la comparativa empírica entre la medición interior ($0,79\,\Omega$) y la exterior ($0,28\,\Omega$) ilustró claramente el concepto de resistencia de contacto. El método adaptado para el interior, utilizando planchas de acero sobre paños húmedos apoyados en las baldosas, introdujo una resistencia de contacto significativamente mayor en comparación con el método normalizado de hincar los electrodos directamente en el suelo natural. Esto demuestra que la conductividad y el acoplamiento físico con el terreno son variables críticas en este tipo de ensayos.
+
+Finalmente, respecto al cálculo de incertidumbres empleado en todo el trabajo práctico, adoptamos la sumatoria lineal de los errores. Esto nos proporciona el margen de error máximo en el "peor de los casos". Sin embargo, en situaciones donde los errores son aleatorios e independientes, se podría obtener una estimación más realista de la incertidumbre aplicando la raíz cuadrada de la suma de los cuadrados de los errores parciales, lo que resultaría en una banda de dispersión final más acotada.
+
+\section{Instrumentos utilizados}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/telurimetro.jpeg}
+    \caption{Telurímetro:UNIT -T/UT522}
+    \label{fig:telurímetro}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/electrodos.jpeg}
+    \caption{Electrodos de remplazo}
+    \label{fig:electrodos}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{images/Mult.jpg}
+    \caption{Multímetro digital}
+    \label{fig:multimetro_digital}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/Untitled.jpg}
+    \caption{Multímetro analogico}
+    \label{fig:multimetro_analogico}
+\end{figure}
+
+% Referencias bibliográficas
+\begin{thebibliography}{1}
+\bibitem{IEEEhowto:kopka}
+Cátedra de Medidas Electrónicas I, "Trabajo Práctico de laboratorio Nro. 1: Error e Incertidumbre en la medición de tensión, corriente y resistencia.
+\bibitem{unit:manual}
+Uni-Trend Technology, "UT890C Digital Multimeter Operating Manual," Uni-Trend Technology (China) Co., Ltd., Dongguan, China. [En línea].
+\end{thebibliography}
+
+\begin{table*}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.5} % Le da un poco más de altura a las celdas para que no quede amontonado
+    \caption{Grilla de Evaluación}
+    \begin{tabular}{|c|p{8.5cm}|c|c|c|c|c|}
+    \hline
+    \textbf{ID} & \textbf{Criterio de Evaluación} & \textbf{\begin{tabular}[c]{@{}c@{}}\%Obt.\\ ECG\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}\%Obt.\\ EO1\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}\%Obt.\\ EO2\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}\%Obt.\\ ED\end{tabular}} & \textbf{\%max} \\ \hline
+    CEval 1 & Identifica los datos necesarios para determinar especificaciones de los instrumentos disponibles & & & & & 10\% \\ \hline
+    CEval 2 & Selecciona los instrumentos que deben ser empleados como instrumento bajo prueba y patrón & & & & & 10\% \\ \hline
+    CEval 8 & Identifica los elementos necesarios para realizar el trabajo requerido & & & & & 10\% \\ \hline
+    CEval 6 & Hace búsqueda y selección de información relevante a la normativa vigente en materia de contrastación y calibración de instrumentos. & & & & & 5\% \\ \hline
+    CEval 9 & Hace búsqueda y selección de información para identificar la precisión y exactitud de los instrumentos utilizados & & & & & 5\% \\ \hline
+    CEval 10 & Adquiere los conocimientos necesarios para la correcta implementación del procedimiento de medición & & & & & 10\% \\ \hline
+    CEval 5 & Trabaja en forma grupal para completar todas las tareas establecidas en el procedimiento indicado para la realización del trabajo practico & & & & & 10\% \\ \hline
+    CEval 4 & Documenta con información precisa el resultado de las mediciones. & & & & & 10\% \\ \hline
+    CEval 3 & Realiza el informe técnico con información precisa para dar a conocer los resultados de las mediciones & & & & & 15\% \\ \hline
+    CEval 7 & Expone de forma grupal inconvenientes, experiencia generada y conclusiones acerca del trabajo realizado & & & & & 15\% \\ \hline
+    & \textbf{TOTAL} & & & & & \textbf{100\%} \\ \hline
+    \end{tabular}
+    \label{tab:grilla_evaluacion}
+
+\end{table*}
+
+\end{document}
