@@ -1,0 +1,8 @@
+Frecuencia_Hz,Frecuencia_kHz,Vout_Vpp,Observaciones
+1000,1.0,10.4,Barrido grueso
+2000,2.0,10.2,Barrido grueso
+5000,5.0,10.8,Barrido grueso
+10000,10.0,13.0,Barrido grueso
+20000,20.0,16.2,Barrido grueso
+50000,50.0,1.76,Barrido grueso
+100000,100.0,0.44,Barrido grueso

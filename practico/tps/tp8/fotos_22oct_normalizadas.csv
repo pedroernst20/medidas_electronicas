@@ -1,0 +1,7 @@
+Foto,Sesion,f_kHz,Vcap_Vpp,Vgen_Vpp,Vcap/Vgen_crudo,Vcap/Vgen_19oct_interp,Factor_escala,dB_respecto_f0
+fino/20k5 (a),mañana,20.41,16.2,3.0,5.4,2.667,2.0248,
+fino/30k_repetido (b),mañana,30.12,6.2,4.56,1.3596,0.6272,2.1677,
+grueso/e_repetida (e),mañana,20.0,17.0,2.92,5.8219,2.9167,1.9961,
+fino/f0_tiempo,tarde,19.16,7.2,5.92,1.2162,2.9458,0.4129,0.0
+fino/f1_tiempo,tarde,14.97,7.28,8.08,0.901,2.0885,0.4314,-2.61
+fino/f2_tiempo,tarde,21.55,5.92,6.8,0.8706,2.0937,0.4158,-2.9
